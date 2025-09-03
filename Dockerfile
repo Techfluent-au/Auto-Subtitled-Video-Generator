@@ -10,11 +10,10 @@ ADD . /app
 
 # Install dependencies
 RUN pip install -r requirements.txt
-RUN apt-get update
-RUN apt-get install -y ffmpeg
+RUN apt-get update && apt-get install -y ffmpeg && rm -rf /var/lib/apt/lists/*
 
 # Expose port 
 ENV PORT 8501
 
 # Run the application:
-CMD ["streamlit","run","01_🎥_Input_YouTube_Link.py"]
+CMD ["streamlit","run","01_youtube_link.py"]
